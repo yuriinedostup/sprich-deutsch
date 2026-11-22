@@ -45,6 +45,7 @@ Founding decisions from the project brief. Decisions made since are recorded as 
 | D-9 | Contributions | No outside contributions at first (or require a CLA). | Keeps licensing options open. | — |
 | D-10 | Languages | Multilingual interface from v0.1: `en`, `uk`, `ru`, plus `de` for confident learners. German is the only learning target. | Most learners read explanations best in their own language; confident ones learn more by staying in German. | — |
 | D-11 | Monetization | Later, optional: paid hosted bot (subscription); possible premium parts: voice, curriculum, exam prep. | Not a goal before v1.0. | — |
+| D-12 | Tooling | Python 3.14; uv manages interpreter, environment, dependencies and lockfile. | One tool and one lockfile keep laptop, Docker and CI in step; 3.14 is the newest version all planned dependencies support. | [ADR-0002](../docs/adr/0002-use-python-3-14-and-uv.md) |
 
 ## Architecture
 
@@ -313,6 +314,7 @@ Each has a working assumption. **Blocks** names the requirements that can't be i
 
 ## Changelog
 
+- **2026-11-22** — Added D-12 (Python 3.14 + uv) from ADR-0002: the walking skeleton (#3) is the first code and needs the toolchain fixed; it shapes Docker and CI too.
 - **2026-11-22** — Moved webhook mode from FND-5 (v0.1) to new OPS-6 (v0.3); FND-5 is now polling only. Why: webhook mode can't be exercised locally without a public URL, and v0.3 reworks the same endpoint for the secret-token check (OPS-2) at deploy time — building it once, there, avoids doing it twice.
 - **2026-11-22** — Added a walking skeleton (echo bot) as v0.1's first step: proves token, config and polling before onboarding builds on them, and dry-runs the WP workflow on a tiny change. Temporary, so no new requirement IDs.
 - **2026-11-22** — Approved by the author for v0.1 work. Open questions stay open; each is resolved when a WP touches the requirements it blocks.
