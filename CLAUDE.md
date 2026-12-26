@@ -9,12 +9,16 @@ The author is building this **to learn**. Explain *why*, not just what. Flag ove
 
 ## Status
 
-Pre-v0.1: no application code yet. Next: v0.1 Foundation.
+v0.1 Foundation in progress: walking skeleton (echo bot, #3).
 
 ## Commands
 
 <!-- Filled in by the v0.1 work packages: run, test, lint, migrate. -->
-None yet.
+- `make setup` — install dependencies and git hooks
+- `make run` — run the bot (long polling; needs `BOT_TOKEN` in `.env`)
+- `make format` — fix lint issues and format (ruff)
+- `make check` — lint and format check, no changes
+- `make test` — pytest
 
 ## Working modes
 

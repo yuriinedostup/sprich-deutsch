@@ -12,7 +12,7 @@ Explanations come in **English, Ukrainian or Russian** — or in **German**, for
 
 ## Status
 
-**Pre-alpha.** Specs are written; v0.1 is next. Not usable yet.
+**Pre-alpha.** v0.1 is in progress: the bot only echoes text messages back. Not usable yet.
 
 ## Roadmap
 
@@ -45,7 +45,48 @@ The full workflow, including how Claude Code is used in *Guide*, *Pair* and *Del
 
 ## Running locally
 
-Coming in v0.1 (docker-compose with the app and Postgres, bot in long-polling mode).
+You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 for you), `make`, and a Telegram bot token.
+
+1. Create a bot: message [@BotFather](https://t.me/BotFather), send `/newbot`, copy the token.
+2. Configure:
+
+   ```sh
+   cp .env.example .env   # then put the token into BOT_TOKEN
+   ```
+
+3. Install and run:
+
+   ```sh
+   make setup   # dependencies and git hooks
+   make run     # long polling; Ctrl+C to stop
+   ```
+
+Start it with `make run` (or `uv run python -m app.main`). Running `python app/main.py` fails with `No module named 'app'`.
+
+Send the bot any text and it comes back unchanged. Other message types are ignored.
+
+### Settings
+
+Read from environment variables, or from `.env`; environment variables win.
+
+| Variable | Required | Default | Meaning |
+|---|---|---|---|
+| `BOT_TOKEN` | yes | none | Token from @BotFather. Secret: never commit it. |
+| `BOT_MODE` | no | `polling` | Only `polling` for now; webhook mode comes in v0.3. |
+
+Run only one copy of the bot per token, or Telegram returns a conflict error.
+
+### Development
+
+| Command | What it does |
+|---|---|
+| `make format` | Fix lint issues and format the code (ruff) |
+| `make check` | Check lint and formatting without changing files |
+| `make test` | Run the tests (pytest) |
+
+`make setup` also installs [pre-commit](https://pre-commit.com/) hooks: ruff, basic file checks and a secret scan (gitleaks).
+
+docker-compose with Postgres arrives later in v0.1.
 
 ## Prompts & content
 

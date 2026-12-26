@@ -9,6 +9,7 @@ An ADR records **why** a significant architecture or product choice was made, wh
 | ADR | Title | Type | Status |
 |---|---|---|---|
 | [0001](0001-record-decisions-as-adrs.md) | Record significant decisions as ADRs | Architecture | Accepted |
+| [0002](0002-use-python-3-14-and-uv.md) | Use Python 3.14 and uv to manage the project | Architecture | Accepted |
 
 Add a row for every new ADR; update the status column when one is superseded.
 
