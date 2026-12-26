@@ -5,7 +5,7 @@
 | **Issue** | #3 |
 | **Spec** | specs/product.md — [v0.1 walking skeleton](../../specs/product.md#v01--foundation-local); FND-2, FND-3, FND-5, PRV-1 |
 | **Mode** | Guide |
-| **Status** | In progress |
+| **Status** | Done |
 | **Branch** | wp/3-walking-skeleton |
 
 ## Goal
@@ -57,7 +57,7 @@ tests/
 
   Done when `uv run python -m app.main` starts, logs that polling began, and stops cleanly on Ctrl+C. — owner: you — reqs: FND-5
 - [x] 5. **Docs** (after 4). README "Run locally" section (`cp .env.example .env`, token from BotFather, `uv run python -m app.main`). CLAUDE.md: fill in **Commands**, set **Status**. — owner: you — reqs: issue AC "one command"
-- [ ] 6. **Manual check on the laptop** (after 4). Send plain text, formatted text, a sticker and a photo, then run without `BOT_TOKEN`. Record the results in the PR. — owner: you (Claude reviews via `/wp-review`) — reqs: all
+- [x] 6. **Manual check on the laptop** (after 4). Send plain text, formatted text, a sticker and a photo, then run without `BOT_TOKEN`. Record the results in the PR. — owner: you (Claude reviews via `/wp-review`) — reqs: all
 
 Claude's part throughout: explain each task before you start it, answer questions, review the code (fix small mistakes in place, explain design-level ones).
 
@@ -129,3 +129,4 @@ Telegram ──getUpdates──▶ Dispatcher (root Router)
 
 - 2026-11-22 — started in Guide. Toolchain settled by ADR-0002 (uv, Python 3.14). Learning focus: aiogram and asyncio in depth.
 - 2026-12-26 — still Guide. On request, Claude wrote the lint tooling (ruff, pre-commit, Makefile; groundwork for FND-9) and the docs, and applied formatting and small line-length fixes.
+- 2026-12-26 — closed. On request, Claude also wrote the review fixes (token validator and tests, gitleaks rule, `make help`). Manual check passed. Still open from task 3: the author's own explanation of the update path (learning note B).

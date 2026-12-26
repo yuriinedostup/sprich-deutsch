@@ -9,7 +9,7 @@ The author is building this **to learn**. Explain *why*, not just what. Flag ove
 
 ## Status
 
-v0.1 Foundation in progress: walking skeleton (echo bot, #3).
+v0.1 Foundation in progress: walking skeleton (echo bot, #3) done.
 
 ## Commands
 
