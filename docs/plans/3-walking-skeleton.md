@@ -41,22 +41,22 @@ tests/
 
 ## Tasks
 
-- [ ] 1. **Project setup.** `uv init` (app), Python 3.14 pinned, `uv add aiogram pydantic-settings`, `uv add --dev pytest`, create the `app/` packages. Done when `uv run python -c "import aiogram, pydantic_settings"` works and `uv.lock` exists. — owner: you — reqs: D-12
-- [ ] 2. **Settings** (after 1). `app/config.py`:
+- [x] 1. **Project setup.** `uv init` (app), Python 3.14 pinned, `uv add aiogram pydantic-settings`, `uv add --dev pytest`, create the `app/` packages. Done when `uv run python -c "import aiogram, pydantic_settings"` works and `uv.lock` exists. — owner: you — reqs: D-12
+- [x] 2. **Settings** (after 1). `app/config.py`:
   - `Settings(BaseSettings)` reading `.env`, with `bot_token: SecretStr` (required) and `bot_mode: Literal["polling"] = "polling"`.
   - `load_settings()` catches `ValidationError`, prints **only** each error's field name and message, and exits non-zero.
   - `.env.example` with placeholders.
   - `tests/test_config.py`: a missing token gives an error naming `BOT_TOKEN`, and a test proves the token value never appears in the error output.
 
   Done when the tests pass. — owner: you — reqs: FND-2, FND-3, PRV-1
-- [ ] 3. **Echo handler** (after 1). `app/bot/handlers/echo.py`: a `Router`, and one handler filtered to text messages that sends the text back unchanged. Non-text updates match no handler and are ignored. Done when it imports cleanly and you can explain the path an update takes to reach it (learning note B). — owner: you — reqs: walking skeleton
-- [ ] 4. **Entry point** (after 2, 3). `app/main.py`:
+- [x] 3. **Echo handler** (after 1). `app/bot/handlers/echo.py`: a `Router`, and one handler filtered to text messages that sends the text back unchanged. Non-text updates match no handler and are ignored. Done when it imports cleanly and you can explain the path an update takes to reach it (learning note B). — owner: you — reqs: walking skeleton
+- [x] 4. **Entry point** (after 2, 3). `app/main.py`:
   - an `async def main()` that loads settings, builds `Bot` and `Dispatcher`, includes the echo router and calls `start_polling`;
   - `asyncio.run(main())` under `if __name__ == "__main__"`;
   - `logging.basicConfig(level=INFO)`.
 
   Done when `uv run python -m app.main` starts, logs that polling began, and stops cleanly on Ctrl+C. — owner: you — reqs: FND-5
-- [ ] 5. **Docs** (after 4). README "Run locally" section (`cp .env.example .env`, token from BotFather, `uv run python -m app.main`). CLAUDE.md: fill in **Commands**, set **Status**. — owner: you — reqs: issue AC "one command"
+- [x] 5. **Docs** (after 4). README "Run locally" section (`cp .env.example .env`, token from BotFather, `uv run python -m app.main`). CLAUDE.md: fill in **Commands**, set **Status**. — owner: you — reqs: issue AC "one command"
 - [ ] 6. **Manual check on the laptop** (after 4). Send plain text, formatted text, a sticker and a photo, then run without `BOT_TOKEN`. Record the results in the PR. — owner: you (Claude reviews via `/wp-review`) — reqs: all
 
 Claude's part throughout: explain each task before you start it, answer questions, review the code (fix small mistakes in place, explain design-level ones).
@@ -128,3 +128,4 @@ Telegram ──getUpdates──▶ Dispatcher (root Router)
 ## Mode log
 
 - 2026-11-22 — started in Guide. Toolchain settled by ADR-0002 (uv, Python 3.14). Learning focus: aiogram and asyncio in depth.
+- 2026-12-26 — still Guide. On request, Claude wrote the lint tooling (ruff, pre-commit, Makefile; groundwork for FND-9) and the docs, and applied formatting and small line-length fixes.
