@@ -1,4 +1,7 @@
-.PHONY: setup run format check test
+.PHONY: help setup run format check test
+
+help: ## List the commands
+	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-8s %s\n", $$1, $$2}'
 
 setup: ## Install dependencies and git hooks
 	uv sync

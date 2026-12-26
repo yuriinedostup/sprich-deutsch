@@ -51,6 +51,18 @@ def test_missing_token_exits_naming_it(capsys):
     assert "BOT_TOKEN" in (out.out + out.err).upper()
 
 
+@pytest.mark.parametrize("value", ["", "replace-me", "123456:has a space"])
+def test_malformed_token_exits_naming_it(value, monkeypatch, capsys):
+    # FND-3: an unusable token counts as a missing setting.
+    monkeypatch.setenv("BOT_TOKEN", value)
+    with pytest.raises(SystemExit):
+        load_settings()
+    err = capsys.readouterr().err
+    assert "BOT_TOKEN" in err
+    if value:
+        assert value not in err
+
+
 def test_missing_token_does_not_leak_other_values(monkeypatch, capsys):
     # pydantic's error text can include all other received inputs.
     monkeypatch.setenv("BOT_MODE", "polling")

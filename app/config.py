@@ -1,7 +1,8 @@
+import re
 import sys
 from typing import Literal
 
-from pydantic import SecretStr, ValidationError
+from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +13,15 @@ class Settings(BaseSettings):
 
     bot_token: SecretStr
     bot_mode: Literal["polling"] = "polling"
+
+    @field_validator("bot_token")
+    @classmethod
+    def check_token_shape(cls, token: SecretStr) -> SecretStr:
+        """Reject empty or placeholder tokens here, so the error names BOT_TOKEN."""
+        if not re.fullmatch(r"\d+:[\w-]+", token.get_secret_value()):
+            # Never put the value in this message: it gets printed.
+            raise ValueError("is empty or not a token from @BotFather")
+        return token
 
 
 def load_settings() -> Settings:

@@ -61,6 +61,8 @@ You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 for you), `ma
    make run     # long polling; Ctrl+C to stop
    ```
 
+Start it with `make run` (or `uv run python -m app.main`). Running `python app/main.py` fails with `No module named 'app'`.
+
 Send the bot any text and it comes back unchanged. Other message types are ignored.
 
 ### Settings
